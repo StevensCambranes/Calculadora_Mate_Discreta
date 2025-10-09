@@ -25,15 +25,15 @@ void PermutacionesSinRepeticion() {
     cout << "\n\tPERMUTACIONES SIN REPETICION\n";
     cout << "\tFormula: P(n,r) = n! / (n - r)!\n\n";
 
-    cout << "\tIngrese n: "; cin >> n;
-    cout << "\tIngrese r: "; cin >> r;
+    cout << "\tIngrese n: "; cin >> n; // 5
+    cout << "\tIngrese r: "; cin >> r; // 3
 
     if (r > n || n < 0 || r < 0) {
         cout << "\n\tError: r no puede ser mayor que n y ambos deben ser positivos.\n\n";
     }
     else {
         unsigned long long resultado = factorial(n) / factorial(n - r);
-        cout << "\n\tResultado: P(" << n << "," << r << ") = " << resultado << "\n\n";
+        cout << "\n\tResultado: P(" << n << "," << r << ") = " << resultado << "\n\n"; // Resultado: P(5,3) = 60
     }
     system("pause");
 }
@@ -45,8 +45,8 @@ void PermutacionesConRepeticion() {
     cout << "\n\tPERMUTACIONES CON REPETICION\n";
     cout << "\tFormula: P = n^r\n\n";
 
-    cout << "\tIngrese n: "; cin >> n;
-    cout << "\tIngrese r: "; cin >> r;
+    cout << "\tIngrese n: "; cin >> n; // 10
+    cout << "\tIngrese r: "; cin >> r; // 3
 
     if (n < 0 || r < 0) {
         cout << "\n\tError: n y r deben ser positivos.\n\n";
@@ -54,7 +54,7 @@ void PermutacionesConRepeticion() {
     else {
         unsigned long long resultado = 1;
         for (int i = 0; i < r; i++) resultado *= n;
-        cout << "\n\tResultado: " << n << "^" << r << " = " << resultado << "\n\n";
+        cout << "\n\tResultado: " << n << "^" << r << " = " << resultado << "\n\n"; // Resultado: 10^3 = 1000
     }
     system("pause");
 }
@@ -66,15 +66,15 @@ void CombinacionesSinRepeticion() {
     cout << "\n\tCOMBINACIONES SIN REPETICION\n";
     cout << "\tFormula: C(n,r) = n! / (r! * (n - r)!)\n\n";
 
-    cout << "\tIngrese n: "; cin >> n;
-    cout << "\tIngrese r: "; cin >> r;
+    cout << "\tIngrese n: "; cin >> n; // 10
+    cout << "\tIngrese r: "; cin >> r; // 4
 
     if (r > n || n < 0 || r < 0) {
         cout << "\n\tError: r no puede ser mayor que n y ambos deben ser positivos.\n\n";
     }
     else {
         unsigned long long resultado = factorial(n) / (factorial(r) * factorial(n - r));
-        cout << "\n\tResultado: C(" << n << "," << r << ") = " << resultado << "\n\n";
+        cout << "\n\tResultado: C(" << n << "," << r << ") = " << resultado << "\n\n"; // Resultado: C(10,4) = 210
     }
     system("pause");
 }
@@ -86,8 +86,8 @@ void CombinacionesConRepeticion() {
     cout << "\n\tCOMBINACIONES CON REPETICION\n";
     cout << "\tFormula: C(n+r-1, r) = (n+r-1)! / (r! * (n-1)!)\n\n";
 
-    cout << "\tIngrese n: "; cin >> n;
-    cout << "\tIngrese r: "; cin >> r;
+    cout << "\tIngrese n: "; cin >> n; // 5
+    cout << "\tIngrese r: "; cin >> r; // 3
 
     if (n < 0 || r < 0) {
         cout << "\n\tError: n y r deben ser positivos.\n\n";
@@ -97,7 +97,7 @@ void CombinacionesConRepeticion() {
     }
     else {
         unsigned long long resultado = factorial(n + r - 1) / (factorial(r) * factorial(n - 1));
-        cout << "\n\tResultado: C(" << n << "," << r << ") = " << resultado << "\n\n";
+        cout << "\n\tResultado: C(" << n << "," << r << ") = " << resultado << "\n\n"; // Resultado: C(5,3) = 35
     }
     system("pause");
 }
