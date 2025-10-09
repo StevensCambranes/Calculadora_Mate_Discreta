@@ -1,7 +1,7 @@
 #include <iostream>
 using namespace std;
 
-// =================== Prototipos ===================
+// =================== Orden de ejecucion ===================
 void MenuPrincipal();
 void MenuPermutaciones();
 void MenuCombinaciones();
@@ -97,7 +97,7 @@ void CombinacionesConRepeticion() {
     }
     else {
         unsigned long long resultado = factorial(n + r - 1) / (factorial(r) * factorial(n - 1));
-        cout << "\n\tResultado: C(" << n + r - 1 << "," << r << ") = " << resultado << "\n\n";
+        cout << "\n\tResultado: C(" << n << "," << r << ") = " << resultado << "\n\n";
     }
     system("pause");
 }
