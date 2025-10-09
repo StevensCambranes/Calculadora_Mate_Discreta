@@ -1,118 +1,184 @@
-// libreria
 #include <iostream>
-
 using namespace std;
 
-//=================================Salida
+// =================== Prototipos ===================
+void MenuPrincipal();
+void MenuPermutaciones();
+void MenuCombinaciones();
+void PermutacionesSinRepeticion();
+void PermutacionesConRepeticion();
+void CombinacionesSinRepeticion();
+void CombinacionesConRepeticion();
+void Salida();
+
+// =================== Factorial ===================
+unsigned long long factorial(int n) {
+    unsigned long long f = 1;
+    for (int i = 2; i <= n; i++) f *= i;
+    return f;
+}
+
+// =================== Permutaciones sin repetición ===================
+void PermutacionesSinRepeticion() {
+    system("cls");
+    int n, r;
+    cout << "\n\tPERMUTACIONES SIN REPETICION\n";
+    cout << "\tFormula: P(n,r) = n! / (n - r)!\n\n";
+
+    cout << "\tIngrese n: "; cin >> n;
+    cout << "\tIngrese r: "; cin >> r;
+
+    if (r > n || n < 0 || r < 0) {
+        cout << "\n\tError: r no puede ser mayor que n y ambos deben ser positivos.\n\n";
+    }
+    else {
+        unsigned long long resultado = factorial(n) / factorial(n - r);
+        cout << "\n\tResultado: P(" << n << "," << r << ") = " << resultado << "\n\n";
+    }
+    system("pause");
+}
+
+// =================== Permutaciones con repetición ===================
+void PermutacionesConRepeticion() {
+    system("cls");
+    int n, r;
+    cout << "\n\tPERMUTACIONES CON REPETICION\n";
+    cout << "\tFormula: P = n^r\n\n";
+
+    cout << "\tIngrese n: "; cin >> n;
+    cout << "\tIngrese r: "; cin >> r;
+
+    if (n < 0 || r < 0) {
+        cout << "\n\tError: n y r deben ser positivos.\n\n";
+    }
+    else {
+        unsigned long long resultado = 1;
+        for (int i = 0; i < r; i++) resultado *= n;
+        cout << "\n\tResultado: " << n << "^" << r << " = " << resultado << "\n\n";
+    }
+    system("pause");
+}
+
+// =================== Combinaciones sin repetición ===================
+void CombinacionesSinRepeticion() {
+    system("cls");
+    int n, r;
+    cout << "\n\tCOMBINACIONES SIN REPETICION\n";
+    cout << "\tFormula: C(n,r) = n! / (r! * (n - r)!)\n\n";
+
+    cout << "\tIngrese n: "; cin >> n;
+    cout << "\tIngrese r: "; cin >> r;
+
+    if (r > n || n < 0 || r < 0) {
+        cout << "\n\tError: r no puede ser mayor que n y ambos deben ser positivos.\n\n";
+    }
+    else {
+        unsigned long long resultado = factorial(n) / (factorial(r) * factorial(n - r));
+        cout << "\n\tResultado: C(" << n << "," << r << ") = " << resultado << "\n\n";
+    }
+    system("pause");
+}
+
+// =================== Combinaciones con repetición ===================
+void CombinacionesConRepeticion() {
+    system("cls");
+    int n, r;
+    cout << "\n\tCOMBINACIONES CON REPETICION\n";
+    cout << "\tFormula: C(n+r-1, r) = (n+r-1)! / (r! * (n-1)!)\n\n";
+
+    cout << "\tIngrese n: "; cin >> n;
+    cout << "\tIngrese r: "; cin >> r;
+
+    if (n < 0 || r < 0) {
+        cout << "\n\tError: n y r deben ser positivos.\n\n";
+    }
+    else if (n == 0 && r > 0) {
+        cout << "\n\tNo existen combinaciones si n=0 y r>0.\n\n";
+    }
+    else {
+        unsigned long long resultado = factorial(n + r - 1) / (factorial(r) * factorial(n - 1));
+        cout << "\n\tResultado: C(" << n + r - 1 << "," << r << ") = " << resultado << "\n\n";
+    }
+    system("pause");
+}
+
+// =================== Menú Permutaciones ===================
+void MenuPermutaciones() {
+    system("cls");
+    int opc = 0;
+    do {
+        cout << "\t============================================================\n";
+        cout << "\t|1) Permutaciones SIN repeticion                           |\n";
+        cout << "\t|2) Permutaciones CON repeticion                           |\n";
+        cout << "\t|3) Menu Principal                                         |\n";
+        cout << "\t============================================================\n";
+        cout << "\tIngrese la opcion que desee utilizar: ";
+        cin >> opc;
+        system("cls");
+
+        switch (opc) {
+        case 1: PermutacionesSinRepeticion(); break;
+        case 2: PermutacionesConRepeticion(); break;
+        case 3: MenuPrincipal(); break;
+        default: cout << "\n\tOpcion invalida!\n\n"; system("pause"); break;
+        }
+    } while (opc != 3);
+}
+
+// =================== Menú Combinaciones ===================
+void MenuCombinaciones() {
+    system("cls");
+    int opc = 0;
+    do {
+        cout << "\t============================================================\n";
+        cout << "\t|1) Combinaciones SIN repeticion                           |\n";
+        cout << "\t|2) Combinaciones CON repeticion                           |\n";
+        cout << "\t|3) Menu Principal                                         |\n";
+        cout << "\t============================================================\n";
+        cout << "\tIngrese la opcion que desee utilizar: ";
+        cin >> opc;
+        system("cls");
+
+        switch (opc) {
+        case 1: CombinacionesSinRepeticion(); break;
+        case 2: CombinacionesConRepeticion(); break;
+        case 3: MenuPrincipal(); break;
+        default: cout << "\n\tOpcion invalida!\n\n"; system("pause"); break;
+        }
+    } while (opc != 3);
+}
+
+// =================== Menú Principal ===================
+void MenuPrincipal() {
+    system("cls");
+    int opc = 0;
+    do {
+        cout << "\t==================================================\n";
+        cout << "\t|1) Permutaciones                                |\n";
+        cout << "\t|2) Combinaciones                                |\n";
+        cout << "\t|3) Cerrar Programa                              |\n";
+        cout << "\t==================================================\n";
+        cout << "\tIngrese la opcion que desee utilizar: ";
+        cin >> opc;
+        system("cls");
+
+        switch (opc) {
+        case 1: MenuPermutaciones(); break;
+        case 2: MenuCombinaciones(); break;
+        case 3: Salida(); break;
+        default: cout << "\n\tOpcion invalida!\n\n"; system("pause"); break;
+        }
+    } while (opc != 3);
+}
+
+// =================== Salida ===================
 void Salida() {
     system("color 02");
     cout << "\n\tGracias por usar este programa ;)\n\n";
     exit(0);
 }
-//=================================Salida
 
-//=================================MenuCombinaciones
-void MenuCombinaciones() {
-    system("cls");
-    int opc = 0; // iniciar variable en 0
-    do {
-        cout << "\t============================================================\t" << endl;
-        cout << "\t|1) Combinaciones SIN repeticion                           |\t" << endl;
-        cout << "\t|2) Combinaciones CON repeticion                           |\t" << endl;
-        cout << "\t|3) Menu Principal                                         |\t" << endl;
-        cout << "\t============================================================\t" << endl;
-        cout << "\tIngrese la opcion que desee utilizar: "; cin >> opc;
-
-        system("cls");
-
-        switch (opc) {
-        case 1: CombinacionesSinRepeticion(); break;
-        case 2: CombinacionesConRepeticion();  break;
-        case 3: MenuPrincipal(); break;
-        default:cout << "\n\tIngresa un valor valido!\n\n"; break;
-        }
-
-    } while (opc != 3);
-}
-//=================================MenuCombinaciones
-
-//=================================Combinaciones SIN repeticion
-void CombinacionesSinRepeticion() {
-
-}
-//=================================Combinaciones SIN repeticion
-
-//=================================Combinaciones CON repeticion
-void CombinacionesConRepeticion() {
-
-}
-//=================================Combinaciones CON repeticion
-
-//=================================MenuPermutaciones
-void MenuPermutaciones() {
-    system("cls");
-    int opc = 0; // iniciar variable en 0
-    do {
-        cout << "\t============================================================\t" << endl;
-        cout << "\t|1) Permutaciones SIN repeticion                           |\t" << endl;
-        cout << "\t|2) Permutaciones CON repeticion                           |\t" << endl;
-        cout << "\t|3) Menu Principal                                         |\t" << endl;
-        cout << "\t============================================================\t" << endl;
-        cout << "\tIngrese la opcion que desee utilizar: "; cin >> opc;
-
-        system("cls");
-
-        switch (opc) {
-        case 1: CombinacionesSinRepeticion(); break;
-        case 2: CombinacionesConRepeticion();  break;
-        case 3: MenuPrincipal(); break;
-        default:cout << "\n\tIngresa un valor valido!\n\n"; break;
-        }
-
-    } while (opc != 3);
-}
-//=================================MenuPermutaciones
-
-//=================================Permutaciones SIN repeticion
-void PermutacionesSinRepeticion() {
-
-}
-//=================================Permutaciones SIN repeticion
-
-//=================================Permutaciones CON repeticion
-void PermutacionesConRepeticion() {
-
-}
-//=================================Permutaciones CON repeticion
-
-//=================================MenuPrincipal
-void MenuPrincipal() {
-    system("cls");
-    int opc = 0; // iniciar variable en 0
-    do {
-        cout << "\t==================================================\t" << endl;
-        cout << "\t|1) Permutaciones                                |\t" << endl;
-        cout << "\t|2) Combinaciones                                |\t" << endl;
-        cout << "\t|3) Cerrar Programa                              |\t" << endl;
-        cout << "\t==================================================\t" << endl;
-        cout << "\tIngrese la opcion que desee utilizar: "; cin >> opc;
-
-        system("cls");
-
-        switch (opc) {
-        case 1: MenuPermutaciones(); break;
-        case 2: MenuCombinaciones();  break;
-        case 3: Salida(); break;
-        default:cout << "\n\tIngresa un valor valido!\n\n"; break;
-        }
-
-    } while (opc != 3);
-}
-//=================================MenuPrincipal
-
-//=================================main
-int main()
-{
+// =================== main ===================
+int main() {
     MenuPrincipal();
 }
-//=================================main
