@@ -1,4 +1,6 @@
 #include <iostream>
+#include <vector>
+
 using namespace std;
 
 // =================== Orden de ejecucion ===================
@@ -7,6 +9,7 @@ void MenuPermutaciones();
 void MenuCombinaciones();
 void PermutacionesSinRepeticion();
 void PermutacionesConRepeticion();
+void PermutacionesDePalabra();
 void CombinacionesSinRepeticion();
 void CombinacionesConRepeticion();
 void Salida();
@@ -16,6 +19,51 @@ unsigned long long factorial(int n) {
     unsigned long long f = 1;
     for (int i = 2; i <= n; i++) f *= i;
     return f;
+}
+
+// =================== potencia entera (para "con repetición") ===================
+unsigned long long potencia(unsigned long long base, int exp) {
+    unsigned long long r = 1;
+    for (int i = 0; i < exp; i++) r *= base;
+    return r;
+}
+
+// =================== contar letras distintas en un vector<char> sin map ===================
+int contarDistintas(const vector<char>& a) {
+    int n = (int)a.size();
+    vector<bool> visto(n, false);
+    int distintas = 0;
+    for (int i = 0; i < n; i++) {
+        if (visto[i]) continue;
+        distintas++;
+        for (int j = i; j < n; j++)
+            if (a[j] == a[i]) visto[j] = true;
+    }
+    return distintas;
+}
+
+// =================== permutaciones de palabra SIN repetición (multinomial) ===================
+unsigned long long permPalabraSinRep(const vector<char>& a) {
+    int n = (int)a.size();
+    unsigned long long res = factorial(n);
+    vector<bool> usado(n, false);
+
+    for (int i = 0; i < n; i++) {
+        if (usado[i]) continue;
+        int cnt = 0;
+        for (int j = i; j < n; j++) {
+            if (a[j] == a[i]) { cnt++; usado[j] = true; }
+        }
+        if (cnt > 1) res /= factorial(cnt);
+    }
+    return res;
+}
+
+// =================== permutaciones de palabra CON repetición (#distintas)^n ===================
+unsigned long long permPalabraConRep(const vector<char>& a) {
+    int n = (int)a.size();
+    int d = contarDistintas(a);
+    return potencia(d, n);
 }
 
 // =================== Permutaciones sin repetición ===================
@@ -36,6 +84,7 @@ void PermutacionesSinRepeticion() {
         cout << "\n\tResultado: P(" << n << "," << r << ") = " << resultado << "\n\n"; // Resultado: P(5,3) = 60
     }
     system("pause");
+    system("cls");
 }
 
 // =================== Permutaciones con repetición ===================
@@ -57,6 +106,7 @@ void PermutacionesConRepeticion() {
         cout << "\n\tResultado: " << n << "^" << r << " = " << resultado << "\n\n"; // Resultado: 10^3 = 1000
     }
     system("pause");
+    system("cls");
 }
 
 // =================== Combinaciones sin repetición ===================
@@ -77,6 +127,7 @@ void CombinacionesSinRepeticion() {
         cout << "\n\tResultado: C(" << n << "," << r << ") = " << resultado << "\n\n"; // Resultado: C(10,4) = 210
     }
     system("pause");
+    system("cls");
 }
 
 // =================== Combinaciones con repetición ===================
@@ -100,6 +151,7 @@ void CombinacionesConRepeticion() {
         cout << "\n\tResultado: C(" << n << "," << r << ") = " << resultado << "\n\n"; // Resultado: C(5,3) = 35
     }
     system("pause");
+    system("cls");
 }
 
 // =================== Menú Permutaciones ===================
@@ -110,7 +162,8 @@ void MenuPermutaciones() {
         cout << "\t============================================================\n";
         cout << "\t|1) Permutaciones SIN repeticion                           |\n";
         cout << "\t|2) Permutaciones CON repeticion                           |\n";
-        cout << "\t|3) Menu Principal                                         |\n";
+        cout << "\t|3) Problema con PALABRA (Permutaciones)                   |\n";
+        cout << "\t|4) Menu Principal                                         |\n";
         cout << "\t============================================================\n";
         cout << "\tIngrese la opcion que desee utilizar: ";
         cin >> opc;
@@ -119,10 +172,11 @@ void MenuPermutaciones() {
         switch (opc) {
         case 1: PermutacionesSinRepeticion(); break;
         case 2: PermutacionesConRepeticion(); break;
-        case 3: MenuPrincipal(); break;
+        case 3: PermutacionesDePalabra(); break;
+        case 4: MenuPrincipal(); break;
         default: cout << "\n\tOpcion invalida!\n\n"; system("pause"); break;
         }
-    } while (opc != 3);
+    } while (opc != 4);
 }
 
 // =================== Menú Combinaciones ===================
@@ -146,6 +200,43 @@ void MenuCombinaciones() {
         default: cout << "\n\tOpcion invalida!\n\n"; system("pause"); break;
         }
     } while (opc != 3);
+}
+
+// =================== resolver problema con palabra (array de letras) ===================
+void PermutacionesDePalabra() {
+    system("cls");
+    cout << "\n\tPROBLEMA CON PALABRA (Permutaciones)\n";
+    cout << "\t- Ingresa la palabra como lista de letras.\n\n"; 
+
+    int n;
+    cout << "\tCuantas letras tiene la palabra? ";// 8 letras computer
+    cin >> n;
+
+    if (n <= 0) {
+        cout << "\n\tError: n debe ser positivo.\n\n";
+        system("pause");
+        return;
+    }
+
+    vector<char> letras(n);
+    cout << "\n\tIngresa las " << n << " letras (una por una):\n";
+    for (int i = 0; i < n; i++) {
+        cout << "\tLetra " << (i + 1) << ": ";
+        cin >> letras[i];
+    }
+
+    cout << "\n\tPalabra: ";
+    for (char c : letras) cout << c;
+    cout << "\n";
+
+    unsigned long long sinRep = permPalabraSinRep(letras);
+    unsigned long long conRep = permPalabraConRep(letras);
+
+    cout << "\n\tFormas SIN repeticion: " << sinRep;
+    cout << "\n\tFormas CON repeticion: " << conRep << "\n\n";
+
+    system("pause");
+    system("cls");
 }
 
 // =================== Menú Principal ===================
